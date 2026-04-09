@@ -1,0 +1,88 @@
+extends layout
+
+block content
+  //- ── HERO ──────────────────────────────────────────────────────────────────
+  section(style='background:linear-gradient(135deg,#1e3a5f 0%,#0891b2 100%); color:white; padding:4rem 1.5rem; text-align:center;')
+    div(style='max-width:700px; margin:0 auto;')
+      div(style='font-size:4rem; margin-bottom:1rem;') 👁️
+      h1(style='font-size:2.5rem; font-weight:800; margin:0 0 1rem; letter-spacing:-.03em;') Bienvenido a Innovalens
+      p(style='font-size:1.1rem; color:#bae6fd; margin-bottom:2rem; line-height:1.7;') Óptica de confianza en Xicotepec de Mejía, Puebla. Cuida tu visión con los mejores productos.
+      div(style='display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;')
+        a(href='#productos', class='btn-primary' style='background:white; color:#1e3a5f;') 🛍️ Ver Productos
+        if !usuario
+          a(href='/auth/login', class='btn-outline' style='border-color:white; color:white;') Iniciar Sesión
+
+  //- ── BÚSQUEDA Y CATEGORÍAS ──────────────────────────────────────────────────
+  section(style='background:white; border-bottom:1px solid #e5e7eb; padding:1.25rem 1.5rem;')
+    div(style='max-width:1280px; margin:0 auto;')
+      form(method='GET', action='/', style='display:flex; gap:1rem; flex-wrap:wrap; align-items:center;')
+        input(type='text', name='q', value=q, placeholder='Buscar productos...', class='form-input', style='max-width:300px;')
+        select(name='cat', class='form-select', style='max-width:200px;')
+          option(value='') Todas las categorías
+          option(value='armazones',        selected=(cat==='armazones'))        Armazones
+          option(value='lentes_contacto',  selected=(cat==='lentes_contacto'))  Lentes de contacto
+          option(value='solares',          selected=(cat==='solares'))          Solares
+          option(value='accesorios',       selected=(cat==='accesorios'))       Accesorios
+          option(value='soluciones',       selected=(cat==='soluciones'))       Soluciones
+          option(value='otros',            selected=(cat==='otros'))            Otros
+        button(type='submit', class='btn-secondary') 🔍 Buscar
+        if q || cat
+          a(href='/', style='color:#6b7280; font-size:.875rem; text-decoration:none;') ✕ Limpiar
+
+  //- ── PRODUCTOS ──────────────────────────────────────────────────────────────
+  section(id='productos', style='max-width:1280px; margin:0 auto; padding:2.5rem 1.5rem;')
+    div(style='display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;')
+      h2(style='font-size:1.5rem; font-weight:700; color:#1e293b; margin:0;')
+        if q
+          | Resultados para "#{q}"
+        else
+          | Nuestros Productos
+      span(style='color:#6b7280; font-size:.9rem;') #{productos.length} producto(s)
+
+    if productos.length === 0
+      div(style='text-align:center; padding:4rem 1rem; color:#94a3b8;')
+        div(style='font-size:4rem; margin-bottom:1rem;') 📦
+        p(style='font-size:1.1rem;') No se encontraron productos
+        a(href='/', class='btn-primary', style='margin-top:1rem;') Ver todos
+
+    else
+      div(style='display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.5rem;')
+        each producto in productos
+          div(class='product-card')
+            div(class='product-img-placeholder')
+              if producto.imagen_url
+                img(src=producto.imagen_url, alt=producto.nombre, style='width:100%; height:180px; object-fit:cover;')
+              else
+                span #{producto.categoria === 'armazones' ? '🕶️' : producto.categoria === 'lentes_contacto' ? '👁️' : producto.categoria === 'solares' ? '☀️' : '🔬'}
+            div(class='product-card-body')
+              span(style='font-size:.72rem; font-weight:600; color:#0891b2; text-transform:uppercase; letter-spacing:.05em;') #{producto.categoria.replace('_',' ')}
+              h3(style='font-size:1rem; font-weight:600; color:#1e293b; margin:.4rem 0 .5rem;') #{producto.nombre}
+              if producto.descripcion
+                p(style='font-size:.825rem; color:#6b7280; line-height:1.5; margin-bottom:.75rem;') #{producto.descripcion.substring(0,80)}#{producto.descripcion.length > 80 ? '...' : ''}
+              div(style='display:flex; justify-content:space-between; align-items:center; margin-top:auto;')
+                span(style='font-size:1.25rem; font-weight:700; color:#1e3a5f;') $#{parseFloat(producto.precio).toFixed(2)}
+                span(style=`font-size:.75rem; color:${producto.stock > 5 ? '#059669' : producto.stock > 0 ? '#d97706' : '#dc2626'}; font-weight:500;`)
+                  | #{producto.stock > 0 ? `Stock: ${producto.stock}` : 'Sin stock'}
+              if producto.stock > 0
+                form(method='POST', action='/ventas/carrito/agregar', style='margin-top:.75rem;')
+                  input(type='hidden', name='producto_id', value=producto.id)
+                  input(type='hidden', name='cantidad', value='1')
+                  button(type='submit', class='btn-primary', style='width:100%; justify-content:center;') 🛒 Agregar al carrito
+              else
+                button(disabled, style='width:100%; padding:.625rem; background:#f3f4f6; color:#9ca3af; border-radius:.5rem; border:none; cursor:not-allowed; margin-top:.75rem;') Agotado
+
+  //- ── SECCIÓN INFO ÓPTICA ──────────────────────────────────────────────────
+  section(style='background:#1e3a5f; color:white; padding:3rem 1.5rem; margin-top:2rem;')
+    div(style='max-width:1000px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:2rem; text-align:center;')
+      div
+        div(style='font-size:2.5rem; margin-bottom:.75rem;') 📍
+        h3(style='font-weight:700; margin-bottom:.5rem;') Ubicación
+        p(style='color:#93c5fd; font-size:.9rem;') Xicotepec de Mejía, Puebla
+      div
+        div(style='font-size:2.5rem; margin-bottom:.75rem;') 🕐
+        h3(style='font-weight:700; margin-bottom:.5rem;') Horario
+        p(style='color:#93c5fd; font-size:.9rem;') Lun – Sáb: 9:00 – 18:00
+      div
+        div(style='font-size:2.5rem; margin-bottom:.75rem;') 👓
+        h3(style='font-weight:700; margin-bottom:.5rem;') Servicios
+        p(style='color:#93c5fd; font-size:.9rem;') Exámenes de vista · Lentes · Armazones

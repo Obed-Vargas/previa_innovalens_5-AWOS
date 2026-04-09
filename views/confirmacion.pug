@@ -1,0 +1,29 @@
+extends layout
+
+block content
+  div(style='max-width:600px; margin:4rem auto; padding:0 1.5rem; text-align:center;')
+    div(class='card', style='padding:3rem;')
+      div(style='font-size:4rem; margin-bottom:1rem;') ✅
+      h1(style='font-size:1.5rem; font-weight:800; color:#059669;') ¡Compra Confirmada!
+      p(style='color:#6b7280; margin:.5rem 0 1.5rem;') Tu pedido ha sido procesado exitosamente.
+
+      div(style='background:#f0fdf4; border-radius:.75rem; padding:1.25rem; margin-bottom:1.5rem; text-align:left;')
+        div(style='display:flex; justify-content:space-between; margin-bottom:.5rem;')
+          span(style='color:#6b7280; font-size:.875rem;') Folio
+          span(style='font-family:monospace; font-weight:700; color:#059669;') #{venta.numero_venta}
+        div(style='display:flex; justify-content:space-between; margin-bottom:.5rem;')
+          span(style='color:#6b7280; font-size:.875rem;') Método de pago
+          span(style='font-weight:600; text-transform:capitalize;') #{venta.metodo_pago}
+        div(style='display:flex; justify-content:space-between;')
+          span(style='color:#6b7280; font-size:.875rem;') Total
+          span(style='font-size:1.25rem; font-weight:800; color:#1e3a5f;') $#{parseFloat(venta.total).toFixed(2)}
+
+      if venta.detalles && venta.detalles.length
+        div(style='text-align:left; margin-bottom:1.5rem;')
+          p(style='font-size:.875rem; font-weight:600; color:#374151; margin-bottom:.5rem;') Productos comprados:
+          each d in venta.detalles
+            div(style='display:flex; justify-content:space-between; padding:.4rem 0; border-bottom:1px solid #f3f4f6; font-size:.875rem;')
+              span #{d.producto ? d.producto.nombre : 'Producto'} ×#{d.cantidad}
+              span $#{parseFloat(d.subtotal).toFixed(2)}
+
+      a(href='/', class='btn-primary', style='display:inline-flex; margin-top:.5rem;') 🛍️ Seguir comprando

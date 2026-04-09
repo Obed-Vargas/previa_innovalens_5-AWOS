@@ -1,0 +1,79 @@
+extends ../layout
+
+block content
+  div(style='max-width:1200px; margin:0 auto; padding:2.5rem 1.5rem;')
+    div(style='display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:2.5rem;')
+      div
+        h1(style='font-size:2rem; font-weight:800; color:#0f172a; margin-bottom:.5rem;') 👥 Usuarios
+        p(style='color:#64748b; font-size:.95rem;') Administra los accesos y roles de tu equipo.
+      a(href='/admin', class='btn-secondary', style='border-radius:12px;') ← Volver al Dashboard
+
+    //- ── FORMULARIO NUEVO USUARIO ──────────────────────────────────────────────
+    div(class='glass-card', style='margin-bottom:2rem; padding:1.5rem;')
+      h2(style='font-size:1.1rem; font-weight:800; color:#1e293b; margin-bottom:1.5rem; display:flex; align-items:center; gap:.5rem;')
+        span ✨
+        | Registrar Nuevo Personal / Administrador
+      
+      form(method='POST', action='/admin/usuarios', style='display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1rem; align-items: flex-end;')
+        div
+          label(style='display:block; font-size:.75rem; font-weight:700; color:#64748b; margin-bottom:.4rem; margin-left:.2rem;') NOMBRE(S)
+          input(type='text', name='nombre', class='form-input', placeholder='Ej. Juan', required, style='border-radius:10px;')
+        div
+          label(style='display:block; font-size:.75rem; font-weight:700; color:#64748b; margin-bottom:.4rem; margin-left:.2rem;') APELLIDOS
+          input(type='text', name='apellido', class='form-input', placeholder='Ej. Pérez', style='border-radius:10px;')
+        div
+          label(style='display:block; font-size:.75rem; font-weight:700; color:#64748b; margin-bottom:.4rem; margin-left:.2rem;') CORREO ELECTRÓNICO
+          input(type='email', name='email', class='form-input', placeholder='email@ejemplo.com', required, style='border-radius:10px;')
+        div
+          label(style='display:block; font-size:.75rem; font-weight:700; color:#64748b; margin-bottom:.4rem; margin-left:.2rem;') CONTRASEÑA
+          input(type='password', name='password', class='form-input', placeholder='••••••••', required, style='border-radius:10px;')
+        div
+          label(style='display:block; font-size:.75rem; font-weight:700; color:#64748b; margin-bottom:.4rem; margin-left:.2rem;') ROL / ACCESO
+          select(name='rol', class='form-input', required, style='border-radius:10px;')
+            option(value='cliente') Cliente
+            option(value='mostrador') Mostrador (Ventas)
+            option(value='optometrista') Optometrista
+            option(value='admin') Administrador
+        div
+          button(type='submit', class='btn-secondary', style='width:100%; justify-content:center; border-radius:10px; padding:.75rem;') ➕ Crear Cuenta
+
+    div(class='glass-card', style='padding:0; overflow:hidden; border:none; shadow:none;')
+      table(class='table-modern')
+        thead
+          tr
+            th Usuario
+            th Rol
+            th Estado
+            th Última Actividad
+            th Acciones
+        tbody
+          each u in usuarios
+            tr
+              td
+                div(style='display:flex; align-items:center; gap:1rem;')
+                  if u.avatar
+                    img(src=u.avatar, style='width:40px; height:40px; border-radius:12px; object-fit:cover;')
+                  else
+                    div(style='width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg, #0ea5e9, #22d3ee); display:flex; align-items:center; justify-content:center; color:white; font-weight:700; font-size:.9rem;') #{u.nombre[0]}
+                  div
+                    p(style='font-weight:700; color:#1e293b; margin:0;') #{u.nombre} #{u.apellido}
+                    p(style='font-size:.78rem; color:#94a3b8; margin:0;') #{u.email}
+              td
+                span(class=`badge badge-${u.rol}`, style='padding:.35rem .75rem; border-radius:8px; font-size:.7rem; font-weight:700; text-transform:uppercase;') #{u.rol}
+              td
+                div(style='display:flex; align-items:center; gap:.5rem;')
+                  div(style=`width:8px; height:8px; border-radius:50%; background:${u.bloqueado ? '#ef4444' : '#10b981'}; box-shadow: 0 0 8px ${u.bloqueado ? '#fca5a5' : '#6ee7b7'};`)
+                  span(style=`font-size:.85rem; font-weight:600; color:${u.bloqueado ? '#ef4444' : '#10b981'};`) #{u.bloqueado ? 'Bloqueado' : 'Activo'}
+              td(style='font-size:.85rem; color:#64748b;') #{new Date(u.updatedAt).toLocaleDateString()}
+              td
+                div(style='display:flex; gap:.5rem;')
+                  form(method='POST', action=`/admin/usuarios/${u.id}?_method=PUT`, style='display:flex; gap:.4rem;')
+                    select(name='rol', class='form-input', style='padding:.35rem .5rem; font-size:.78rem; width:auto; border-radius:8px;')
+                      option(value='admin', selected=(u.rol==='admin')) Admin
+                      option(value='optometrista', selected=(u.rol==='optometrista')) Opto
+                      option(value='mostrador', selected=(u.rol==='mostrador')) Venta
+                      option(value='cliente', selected=(u.rol==='cliente')) Cliente
+                    button(type='submit', class='btn-primary', style='padding:.35rem .75rem; border-radius:8px; font-size:.75rem;') 💾
+                  if u.id !== usuario.id
+                    form(method='POST', action=`/admin/usuarios/${u.id}?_method=DELETE`, onsubmit="return confirm('¿Eliminar usuario?')")
+                      button(type='submit', style='background:none; border:none; color:#f43f5e; cursor:pointer; padding:.5rem;') 🗑️

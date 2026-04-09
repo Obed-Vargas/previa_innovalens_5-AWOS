@@ -1,0 +1,39 @@
+extends layout
+
+block content
+  div(style='min-height: calc(100vh - 64px); display:flex; align-items:center; justify-content:center; padding:2rem 1.5rem; background:radial-gradient(circle at bottom left, #f1f5f9, #f8fafc);')
+    div(class='animate-fade', style='width:100%; max-width:440px;')
+      
+      div(class='glass-card', style='padding:2.5rem;')
+        div(style='text-align:center; margin-bottom:2rem;')
+          h1(style='font-size:1.75rem; font-weight:800; color:#0f172a; margin-bottom:.5rem;') Bienvenido
+          p(style='color:#64748b; font-size:.925rem;') Ingresa tus credenciales para continuar
+
+        form(method='POST', action='/auth/login', style='display:flex; flex-direction:column; gap:1.25rem;')
+          div
+            label(class='form-label', style='display:block; margin-bottom:.5rem; font-weight:600; font-size:.85rem; color:#475569;') Correo Electrónico
+            input(type='email', name='email', class='form-input', placeholder='nombre@ejemplo.com', required)
+          
+          div
+            div(style='display:flex; justify-content:space-between; align-items:center; margin-bottom:.5rem;')
+              label(class='form-label', style='font-weight:600; font-size:.85rem; color:#475569;') Contraseña
+              a(href='/auth/olvide-password', style='font-size:.75rem; color:#0ea5e9; font-weight:600; text-decoration:none;') ¿La olvidaste?
+            input(type='password', name='password', class='form-input', placeholder='••••••••', required)
+
+          button(type='submit', class='btn-primary', style='width:100%; justify-content:center; padding:.875rem;') 
+            span Iniciar Sesión
+
+        div(style='margin:2rem 0; position:relative; text-align:center;')
+          hr(style='border:0; border-top:1px solid #e2e8f0;')
+          span(style='position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); background:#fff; padding:0 1rem; color:#94a3b8; font-size:.75rem; font-weight:600; text-transform:uppercase;') O continúa con
+
+        div(style='display:grid; grid-template-columns:1fr 1fr 1fr; gap:.75rem;')
+          a(href='/auth/google', class='btn-outline', style='display:flex; justify-content:center; padding:.75rem; border-radius:12px; border:1px solid #e2e8f0; text-decoration:none;')
+            img(src='https://www.svgrepo.com/show/355037/google.svg', width='20', height='20')
+          a(href='/auth/github', class='btn-outline', style='display:flex; justify-content:center; padding:.75rem; border-radius:12px; border:1px solid #e2e8f0; text-decoration:none;')
+            img(src='https://www.svgrepo.com/show/512317/github-142.svg', width='20', height='20')
+          a(href='/auth/facebook', class='btn-outline', style='display:flex; justify-content:center; padding:.75rem; border-radius:12px; border:1px solid #e2e8f0; text-decoration:none;')
+            img(src='https://www.svgrepo.com/show/506454/facebook.svg', width='20', height='20')
+
+      p(style='text-align:center; margin-top:2rem; color:#64748b; font-size:.9rem;') ¿No tienes una cuenta? 
+        a(href='/auth/registro', style='color:#0ea5e9; font-weight:700; text-decoration:none;') Regístrate gratis

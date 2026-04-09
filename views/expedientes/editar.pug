@@ -1,0 +1,90 @@
+extends ../layout
+
+block content
+  div(style='max-width:860px; margin:0 auto; padding:2rem 1.5rem;')
+    div(style='display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;')
+      div
+        h1(style='font-size:1.5rem; font-weight:700; margin:0;') ✏️ Editar Expediente
+        span(style='font-family:monospace; color:#0891b2; font-size:.875rem;') #{expediente.numero_expediente}
+      a(href=`/expedientes/${expediente.id}`, class='btn-outline') ← Cancelar
+
+    form(method='POST', action=`/expedientes/${expediente.id}?_method=PUT`)
+      div(style='display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;')
+        div(class='card')
+          h2(style='font-size:1rem; font-weight:700; color:#1e3a5f; margin:0 0 1.25rem; padding-bottom:.75rem; border-bottom:2px solid #e0f2fe;') 👤 Datos del Paciente
+          div(class='form-group')
+            label(class='form-label') Nombre *
+            input(type='text', name='paciente_nombre', class='form-input', value=expediente.paciente_nombre, required)
+          div(class='form-group')
+            label(class='form-label') Apellido *
+            input(type='text', name='paciente_apellido', class='form-input', value=expediente.paciente_apellido, required)
+          div(style='display:grid; grid-template-columns:1fr 1fr; gap:1rem;')
+            div(class='form-group')
+              label(class='form-label') Fecha Nacimiento
+              input(type='date', name='fecha_nacimiento', class='form-input', value=expediente.fecha_nacimiento || '')
+            div(class='form-group')
+              label(class='form-label') Sexo
+              select(name='sexo', class='form-select')
+                option(value='', selected=!expediente.sexo) —
+                option(value='M', selected=expediente.sexo==='M') Masculino
+                option(value='F', selected=expediente.sexo==='F') Femenino
+                option(value='otro', selected=expediente.sexo==='otro') Otro
+          div(class='form-group')
+            label(class='form-label') Teléfono
+            input(type='tel', name='telefono', class='form-input', value=expediente.telefono || '')
+          div(class='form-group')
+            label(class='form-label') Correo
+            input(type='email', name='email', class='form-input', value=expediente.email || '')
+          div(class='form-group')
+            label(class='form-label') Dirección
+            input(type='text', name='direccion', class='form-input', value=expediente.direccion || '')
+          div(class='form-group')
+            label(class='form-label') Ocupación
+            input(type='text', name='ocupacion', class='form-input', value=expediente.ocupacion || '')
+
+        div(class='card')
+          h2(style='font-size:1rem; font-weight:700; color:#1e3a5f; margin:0 0 1.25rem; padding-bottom:.75rem; border-bottom:2px solid #e0f2fe;') 🩺 Información Clínica
+          div(class='form-group')
+            label(class='form-label') Motivo de consulta
+            textarea(name='motivo_consulta', class='form-textarea', rows='3') #{expediente.motivo_consulta || ''}
+          div(class='form-group')
+            label(class='form-label') Diagnóstico
+            textarea(name='diagnostico', class='form-textarea', rows='3') #{expediente.diagnostico || ''}
+          div(class='form-group')
+            label(class='form-label') Tipo de lente
+            input(type='text', name='tipo_lente', class='form-input', value=expediente.tipo_lente || '')
+          div(class='form-group')
+            label(class='form-label') Próxima cita
+            input(type='date', name='proxima_cita', class='form-input', value=expediente.proxima_cita || '')
+          div(class='form-group')
+            label(class='form-label') Notas adicionales
+            textarea(name='historial_notas', class='form-textarea', rows='3') #{expediente.historial_notas || ''}
+
+      //- Receta con valores precargados
+      div(class='card', style='margin-top:1.5rem;')
+        h2(style='font-size:1rem; font-weight:700; color:#1e3a5f; margin:0 0 1.25rem; padding-bottom:.75rem; border-bottom:2px solid #e0f2fe;') 👁️ Receta Óptica
+        - const od = expediente.receta_od || {}
+        - const oi = expediente.receta_oi || {}
+        div(style='display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;')
+          div
+            h3(style='font-size:.9rem; font-weight:600; color:#374151; margin:0 0 .75rem;') Ojo Derecho (OD)
+            div(style='display:grid; grid-template-columns:1fr 1fr 1fr; gap:.75rem;')
+              div(class='form-group'): label(class='form-label') Esfera: input(type='text', name='od_esfera', class='form-input', value=od.esfera||'')
+              div(class='form-group'): label(class='form-label') Cilindro: input(type='text', name='od_cilindro', class='form-input', value=od.cilindro||'')
+              div(class='form-group'): label(class='form-label') Eje: input(type='number', name='od_eje', class='form-input', value=od.eje||'')
+              div(class='form-group'): label(class='form-label') Adición: input(type='text', name='od_adicion', class='form-input', value=od.adicion||'')
+              div(class='form-group'): label(class='form-label') AV S/C: input(type='text', name='od_av_sc', class='form-input', value=od.av_sc||'')
+              div(class='form-group'): label(class='form-label') AV C/C: input(type='text', name='od_av_cc', class='form-input', value=od.av_cc||'')
+          div
+            h3(style='font-size:.9rem; font-weight:600; color:#374151; margin:0 0 .75rem;') Ojo Izquierdo (OI)
+            div(style='display:grid; grid-template-columns:1fr 1fr 1fr; gap:.75rem;')
+              div(class='form-group'): label(class='form-label') Esfera: input(type='text', name='oi_esfera', class='form-input', value=oi.esfera||'')
+              div(class='form-group'): label(class='form-label') Cilindro: input(type='text', name='oi_cilindro', class='form-input', value=oi.cilindro||'')
+              div(class='form-group'): label(class='form-label') Eje: input(type='number', name='oi_eje', class='form-input', value=oi.eje||'')
+              div(class='form-group'): label(class='form-label') Adición: input(type='text', name='oi_adicion', class='form-input', value=oi.adicion||'')
+              div(class='form-group'): label(class='form-label') AV S/C: input(type='text', name='oi_av_sc', class='form-input', value=oi.av_sc||'')
+              div(class='form-group'): label(class='form-label') AV C/C: input(type='text', name='oi_av_cc', class='form-input', value=oi.av_cc||'')
+
+      div(style='display:flex; gap:1rem; justify-content:flex-end; margin-top:1.5rem;')
+        a(href='/expedientes', class='btn-outline') Cancelar
+        button(type='submit', class='btn-primary', style='padding:.75rem 2rem;') 💾 Guardar Cambios

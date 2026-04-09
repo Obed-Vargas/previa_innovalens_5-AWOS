@@ -1,0 +1,53 @@
+{
+  "name": "previa_innovalens_5-awos",
+  "version": "1.0.0",
+  "description": "Sistema de gestión para óptica Innovalens en Xicotepec de Mejía, Puebla",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon index.js",
+    "server": "node index.js",
+    "watch:css": "npx @tailwindcss/cli -i ./src/css/styles.css -o ./public/css/styles.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Obed-Vargas/previa_innovalens_5-AWOS.git"
+  },
+  "keywords": [
+    "optica",
+    "gestion",
+    "expedientes",
+    "innovalens"
+  ],
+  "author": "Obed Vargas Luna",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Obed-Vargas/previa_innovalens_5-AWOS/issues"
+  },
+  "homepage": "https://github.com/Obed-Vargas/previa_innovalens_5-AWOS#readme",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-flash": "^0.1.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "express-session": "^1.18.0",
+    "method-override": "^3.0.0",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.11.0",
+    "nodemailer": "^8.0.4",
+    "nodemon": "^3.1.14",
+    "passport": "^0.7.0",
+    "passport-facebook": "^3.0.0",
+    "passport-github2": "^0.1.12",
+    "passport-google-oauth20": "^2.0.0",
+    "passport-local": "^1.0.0",
+    "pug": "^3.0.3",
+    "sequelize": "^6.37.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.2.2",
+    "tailwindcss": "^4.2.2"
+  }
+}

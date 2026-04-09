@@ -1,0 +1,57 @@
+extends layout
+
+block content
+  div(style='max-width:800px; margin:0 auto; padding:2rem 1.5rem;')
+    div(style='display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;')
+      h1(style='font-size:1.5rem; font-weight:700; color:#1e293b; margin:0;') 🛒 Mi Carrito
+      a(href='/', class='btn-outline') ← Seguir comprando
+
+    if !items || items.length === 0
+      div(class='card', style='text-align:center; padding:3rem;')
+        div(style='font-size:4rem; margin-bottom:1rem;') 🛒
+        p(style='color:#64748b; font-size:1.1rem;') Tu carrito está vacío
+        a(href='/', class='btn-primary', style='margin-top:1rem;') Ver productos
+
+    else
+      div(class='card', style='margin-bottom:1.5rem;')
+        div(class='table-container')
+          table(class='table')
+            thead
+              tr
+                th Producto
+                th Precio
+                th Cantidad
+                th Subtotal
+                th
+            tbody
+              each item in items
+                tr
+                  td
+                    div(style='display:flex; align-items:center; gap:.75rem;')
+                      div(style='font-size:1.5rem;') #{item.producto.categoria === 'armazones' ? '🕶️' : '👁️'}
+                      div
+                        p(style='font-weight:600; color:#1e293b; margin:0;') #{item.producto.nombre}
+                        p(style='font-size:.8rem; color:#6b7280; margin:0;') #{item.producto.categoria}
+                  td $#{parseFloat(item.producto.precio).toFixed(2)}
+                  td #{item.cantidad}
+                  td(style='font-weight:600;') $#{(parseFloat(item.producto.precio) * item.cantidad).toFixed(2)}
+                  td
+                    form(method='POST', action=`/ventas/carrito/${item.id}?_method=DELETE`)
+                      button(type='submit', class='btn-danger', style='padding:.35rem .75rem; font-size:.8rem;') ✕
+
+      div(class='card')
+        div(style='display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;')
+          span(style='font-size:1.1rem; color:#374151;') Total:
+          span(style='font-size:1.75rem; font-weight:800; color:#1e3a5f;') $#{parseFloat(total).toFixed(2)}
+
+        form(method='POST', action='/ventas/checkout')
+          div(class='form-group')
+            label(class='form-label') Tu nombre (para el comprobante)
+            input(type='text', name='cliente_nombre', class='form-input', value=usuario ? `${usuario.nombre} ${usuario.apellido}` : '', required)
+          div(class='form-group')
+            label(class='form-label') Método de pago
+            select(name='metodo_pago', class='form-select')
+              option(value='efectivo') 💵 Efectivo
+              option(value='tarjeta')  💳 Tarjeta
+              option(value='transferencia') 🏦 Transferencia
+          button(type='submit', class='btn-success', style='width:100%; justify-content:center; padding:.875rem; font-size:1rem;') ✅ Confirmar Compra

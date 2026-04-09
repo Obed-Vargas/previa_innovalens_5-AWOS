@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --primary: #0ea5e9;
+    --primary-hover: #0284c7;
+    --secondary: #64748b;
+    --bg-main: #f8fafc;
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --accent: #22d3ee;
+  }
+  
+  body { 
+    font-family: 'Inter', sans-serif; 
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  /* Modern soft buttons */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 text-white rounded-xl font-semibold text-sm transition-all duration-300;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+  .btn-primary:hover {
+    @apply bg-slate-800 scale-[1.02];
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-cyan-600 text-white rounded-xl font-semibold text-sm transition-all duration-300;
+  }
+  .btn-secondary:hover {
+    @apply bg-cyan-700 scale-[1.02];
+  }
+
+  /* Glassmorphism Cards */
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 rounded-2xl p-6 transition-all duration-300;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+  }
+  .glass-card:hover {
+    @apply shadow-xl shadow-slate-200/50 -translate-y-1;
+  }
+
+  /* Form Elements */
+  .form-input {
+    @apply w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-sm transition-all outline-none;
+  }
+  .form-input:focus {
+    @apply border-cyan-500 ring-4 ring-cyan-500/10;
+  }
+
+  .table-modern {
+    @apply w-full border-separate border-spacing-y-2;
+  }
+  .table-modern th {
+    @apply px-4 py-3 text-left text-xs font-bold text-slate-400 uppercase tracking-wider;
+  }
+  .table-modern td {
+    @apply px-4 py-4 bg-white first:rounded-l-xl last:rounded-r-xl text-sm text-slate-600 border-y border-slate-50 first:border-l last:border-r;
+  }
+  .table-modern tr:hover td {
+    @apply bg-slate-50;
+  }
+
+  /* Stats Section */
+  .stat-bubble {
+    @apply flex items-center gap-4 p-5 bg-white rounded-2xl border border-slate-100 shadow-sm transition-all;
+  }
+  
+  /* Navbar adjustments */
+  .nav-item {
+    @apply px-4 py-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg transition-all text-sm font-medium;
+  }
+  .nav-item.active {
+    @apply text-white bg-white/15;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade {
+  animation: fadeIn 0.5s ease forwards;
+}

@@ -1,0 +1,51 @@
+extends ../layout
+
+block content
+  div(style='max-width:1200px; margin:0 auto; padding:2rem 1.5rem;')
+    div(style='display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;')
+      div
+        h1(style='font-size:1.5rem; font-weight:700; color:#1e293b; margin:0;') 🗂️ Expedientes de Pacientes
+        p(style='color:#6b7280; font-size:.875rem; margin:.25rem 0 0;') #{expedientes.length} expediente(s) activo(s)
+      a(href='/expedientes/nuevo', class='btn-primary') + Nuevo Expediente
+
+    //- Búsqueda
+    form(method='GET', action='/expedientes', style='margin-bottom:1.5rem;')
+      div(style='display:flex; gap:.75rem;')
+        input(type='text', name='q', value=q, placeholder='Buscar por nombre o número...', class='form-input', style='max-width:350px;')
+        button(type='submit', class='btn-secondary') 🔍 Buscar
+        if q
+          a(href='/expedientes', style='align-self:center; color:#6b7280; text-decoration:none; font-size:.875rem;') ✕ Limpiar
+
+    if expedientes.length === 0
+      div(class='card', style='text-align:center; padding:3rem;')
+        div(style='font-size:3rem; margin-bottom:.75rem;') 📋
+        p(style='color:#64748b;') No se encontraron expedientes
+        a(href='/expedientes/nuevo', class='btn-primary', style='margin-top:1rem;') Crear primer expediente
+
+    else
+      div(class='table-container')
+        table(class='table')
+          thead
+            tr
+              th N° Expediente
+              th Paciente
+              th Teléfono
+              th Próxima cita
+              th Optometrista
+              th Acciones
+          tbody
+            each exp in expedientes
+              tr
+                td
+                  span(style='font-family:monospace; font-size:.8rem; font-weight:600; color:#0891b2;') #{exp.numero_expediente}
+                td
+                  p(style='font-weight:600; color:#1e293b; margin:0;') #{exp.paciente_nombre} #{exp.paciente_apellido}
+                td #{exp.telefono || '—'}
+                td #{exp.proxima_cita ? new Date(exp.proxima_cita).toLocaleDateString('es-MX') : '—'}
+                td #{exp.optometrista ? `${exp.optometrista.nombre} ${exp.optometrista.apellido}` : '—'}
+                td
+                  div(style='display:flex; gap:.5rem;')
+                    a(href=`/expedientes/${exp.id}`, class='btn-secondary', style='padding:.35rem .75rem; font-size:.78rem;') Ver
+                    a(href=`/expedientes/${exp.id}/editar`, class='btn-outline', style='padding:.35rem .75rem; font-size:.78rem;') Editar
+                    form(method='POST', action=`/expedientes/${exp.id}?_method=DELETE`, onsubmit="return confirm('¿Eliminar este expediente?')")
+                      button(type='submit', class='btn-danger', style='padding:.35rem .75rem; font-size:.78rem;') Eliminar

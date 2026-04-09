@@ -1,0 +1,136 @@
+extends ../layout
+
+block content
+  div(class="max-w-7xl mx-auto px-6 py-10 animate-fade")
+    header(class="mb-10")
+      div(class="flex items-center gap-3 mb-1")
+        span(class="text-3xl") 📊
+        h1(class="text-3xl font-black tracking-tight text-slate-900") Dashboard Admin
+      p(class="text-slate-500 font-medium") Innovalens — Panel de control y vista general
+
+    //- ── STAT CARDS ─────────────────────────────────────────────────────────────
+    div(class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-10")
+      //- Usuarios
+      div(class="glass-card flex items-center gap-5 p-5 group")
+        div(class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 text-xl transition-transform group-hover:scale-110") 👥
+        div
+          p(class="text-xs font-bold text-slate-400 uppercase tracking-widest") Usuarios
+          p(class="text-2xl font-black text-slate-800") #{totalUsuarios}
+      
+      //- Expedientes
+      div(class="glass-card flex items-center gap-5 p-5 group")
+        div(class="w-12 h-12 rounded-2xl bg-cyan-50 flex items-center justify-center text-cyan-600 text-xl transition-transform group-hover:scale-110") 🗂️
+        div
+          p(class="text-xs font-bold text-slate-400 uppercase tracking-widest") Expedientes
+          p(class="text-2xl font-black text-slate-800") #{totalExpedientes}
+
+      //- Productos
+      div(class="glass-card flex items-center gap-5 p-5 group")
+        div(class="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600 text-xl transition-transform group-hover:scale-110") 📦
+        div
+          p(class="text-xs font-bold text-slate-400 uppercase tracking-widest") Productos
+          p(class="text-2xl font-black text-slate-800") #{totalProductos}
+
+      //- Ventas
+      div(class="glass-card flex items-center gap-5 p-5 group")
+        div(class="w-12 h-12 rounded-2xl bg-amber-50 flex items-center justify-center text-amber-600 text-xl transition-transform group-hover:scale-110") 🛒
+        div
+          p(class="text-xs font-bold text-slate-400 uppercase tracking-widest") Ventas
+          p(class="text-2xl font-black text-slate-800") #{totalVentas}
+
+      //- Ganancias
+      div(class="glass-card flex items-center gap-5 p-5 bg-gradient-to-br from-indigo-600 to-violet-600 text-white border-none group shadow-lg shadow-indigo-200")
+        div(class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-white text-xl transition-transform group-hover:scale-110") 💰
+        div
+          p(class="text-xs font-bold text-indigo-100 uppercase tracking-widest") Ganancias
+          p(class="text-2xl font-black") $#{parseFloat(gananciasMes).toFixed(2)}
+
+    div(class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8")
+      //- ── VENTAS RECIENTES ──────────────────────────────────────────────────────
+      div(class="glass-card lg:col-span-2")
+        div(class="flex items-center justify-between mb-6")
+          div
+            h2(class="text-xl font-black text-slate-900") Ventas Recientes
+            p(class="text-sm text-slate-400") Últimas transacciones completadas
+          a(class="text-sm font-bold text-blue-600 bg-blue-50 px-4 py-2 rounded-xl transition-all hover:bg-blue-100" href='/admin/reportes') Ver todas →
+
+        if ventasRecientes.length === 0
+          div(class="flex flex-col items-center justify-center py-12 text-slate-300")
+            span(class="text-4xl mb-2") 🏜️
+            p Sin ventas registradas aún
+        else
+          div(class="overflow-x-auto")
+            table(class="table-modern")
+              thead
+                tr
+                  th Folio / Cliente
+                  th Fecha
+                  th.text-right Total
+              tbody
+                each v in ventasRecientes
+                  tr
+                    td
+                      div(class="flex items-center gap-3")
+                        div(class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 text-xs"): i(class="fa-solid fa-receipt")
+                        div
+                          p(class="font-bold text-slate-800") #{v.numero_venta}
+                          p(class="text-xs text-slate-400") #{v.cliente_nombre || (v.usuario ? `${v.usuario.nombre} ${v.usuario.apellido}` : 'Invitado')}
+                    td(class="text-xs text-slate-500") #{new Date(v.createdAt).toLocaleDateString()}
+                    td(class="text-right")
+                      span(class="font-black text-emerald-500") $#{parseFloat(v.total).toFixed(2)}
+
+      //- ── EXPEDIENTES RECIENTES ───────────────────────────────────────────────
+      div(class="glass-card")
+        div(class="flex items-center justify-between mb-6")
+          h2(class="text-xl font-black text-slate-900") Expedientes
+          a(class="text-blue-600" href='/expedientes'): i(class="fa-solid fa-arrow-right")
+
+        if expedientesRecientes.length === 0
+          p(class="text-center py-8 text-slate-400") Sin expedientes aún
+        else
+          div(class="space-y-4")
+            each exp in expedientesRecientes
+              div(class="flex items-center justify-between p-3 rounded-xl bg-slate-50 transition-all hover:bg-slate-100 border border-transparent hover:border-slate-200")
+                div(class="flex items-center gap-3")
+                  div(class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm")
+                    span(class="text-lg") 👤
+                  div
+                    p(class="text-sm font-bold text-slate-800") #{exp.paciente_nombre}
+                    p(class="text-xs text-slate-400") ##{exp.numero_expediente}
+                a(class="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-blue-600 shadow-sm transition-all hover:bg-blue-600 hover:text-white" href=`/expedientes/${exp.id}`)
+                  span(class="text-xs"): i(class="fa-solid fa-chevron-right")
+
+    //- ── STOCK BAJO ALERT ──────────────────────────────────────────────────────
+    if stockBajo && stockBajo.length > 0
+      div(class="glass-card border-l-8 border-amber-500 bg-amber-50 mb-8")
+        div(class="flex items-center gap-4 mb-4")
+          div(class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-600") ⚠️
+          div
+            h2(class="font-black text-amber-900") Alerta de Inventario
+            p(class="text-sm text-amber-700") Los siguientes productos están por debajo del stock mínimo.
+        
+        div(class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4")
+          each p in stockBajo
+            div(class="bg-white p-4 rounded-2xl border border-amber-200 shadow-sm")
+              p(class="font-bold text-slate-800 mb-1") #{p.nombre}
+              div(class="flex items-center justify-between")
+                span(class="text-xs px-2 py-1 rounded-lg bg-amber-100 text-amber-700 font-bold") Stock: #{p.stock}
+                span(class="text-xs text-slate-400") min: #{p.stock_minimo}
+
+    //- ── ACCIONES RÁPIDAS ────────────────────────────────────────────────────────
+    div(class="grid grid-cols-2 lg:grid-cols-4 gap-6")
+      a(class="glass-card group flex flex-col items-center text-center gap-3" href='/admin/usuarios')
+        div(class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center text-3xl transition-all group-hover:bg-blue-600 group-hover:text-white group-hover:rotate-6 shadow-sm") 👥
+        span(class="font-black text-slate-800") Gestionar Usuarios
+      
+      a(class="glass-card group flex flex-col items-center text-center gap-3" href='/expedientes')
+        div(class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center text-3xl transition-all group-hover:bg-cyan-600 group-hover:text-white group-hover:-rotate-6 shadow-sm") 🗂️
+        span(class="font-black text-slate-800") Ver Expedientes
+
+      a(class="glass-card group flex flex-col items-center text-center gap-3" href='/productos')
+        div(class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center text-3xl transition-all group-hover:bg-emerald-600 group-hover:text-white group-hover:rotate-6 shadow-sm") 📦
+        span(class="font-black text-slate-800") Control Inventario
+
+      a(class="glass-card group flex flex-col items-center text-center gap-3" href='/admin/reportes')
+        div(class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center text-3xl transition-all group-hover:bg-indigo-600 group-hover:text-white group-hover:-rotate-6 shadow-sm") 📈
+        span(class="font-black text-slate-800") Reportes Ventas

@@ -1,0 +1,63 @@
+extends ../layout
+
+block content
+  div(style='max-width:1200px; margin:0 auto; padding:2.5rem 1.5rem;')
+    div(style='display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:2.5rem;')
+      div
+        h1(style='font-size:2rem; font-weight:800; color:#0f172a; margin-bottom:.5rem;') 📦 Inventario
+        p(style='color:#64748b; font-size:.95rem;') Control de productos, stock y precios.
+      a(href='/productos/nuevo', class='btn-secondary', style='border-radius:12px;') + Nuevo Producto
+
+    //- Filtros Modernos
+    div(class='glass-card', style='padding:1.5rem; margin-bottom:2rem; display:flex; gap:1rem; flex-wrap:wrap; align-items:center;')
+      form(method='GET', action='/productos', style='display:flex; gap:1rem; flex:1; min-width:300px;')
+        div(style='position:relative; flex:1;')
+          span(style='position:absolute; left:1rem; top:50%; transform:translateY(-50%); color:#94a3b8;') 🔍
+          input(type='text', name='q', value=q, placeholder='Buscar por nombre...', class='form-input', style='padding-left:2.5rem;')
+        select(name='cat', class='form-input', style='max-width:200px;')
+          option(value='') Todas las categorías
+          option(value='armazones', selected=(cat==='armazones')) Armazones
+          option(value='lentes_contacto', selected=(cat==='lentes_contacto')) Lentes de contacto
+          option(value='solares', selected=(cat==='solares')) Solares
+        button(type='submit', class='btn-primary', style='border-radius:12px;') Filtrar
+
+    //- Tabla de Productos Modernizada
+    div(class='glass-card', style='padding:0; overflow:hidden; border:none;')
+      table(class='table-modern')
+        thead
+          tr
+            th Producto
+            th Categoría
+            th Stock
+            th Precio Venta
+            th Estado
+            th Acciones
+        tbody
+          if productos.length === 0
+            tr
+              td(colspan='6', style='text-align:center; padding:3rem; color:#94a3b8;') No se encontraron productos.
+          each p in productos
+            tr
+              td
+                div(style='display:flex; align-items:center; gap:1rem;')
+                  if p.imagen_url
+                    img(src=p.imagen_url, style='width:48px; height:48px; border-radius:12px; object-fit:cover; background:#f1f5f9;')
+                  else
+                    div(style='width:48px; height:48px; border-radius:12px; background:#f1f5f9; display:flex; align-items:center; justify-content:center; font-size:1.5rem;') 👓
+                  div
+                    p(style='font-weight:700; color:#1e293b; margin:0;') #{p.nombre}
+                    p(style='font-size:.75rem; color:#94a3b8; margin:0;') ID: ##{p.id}
+              td: span(style='text-transform:capitalize; font-size:.85rem; font-weight:600; color:#64748b;') #{p.categoria.replace('_',' ')}
+              td
+                div(style='display:flex; flex-direction:column; gap:.25rem;')
+                  span(style=`font-weight:800; color:${p.stock > p.stock_minimo ? '#10b981' : '#f59e0b'};`) #{p.stock} unidades
+                  div(style='width:60px; height:4px; background:#e2e8f0; border-radius:2px; overflow:hidden;')
+                    div(style=`width:${Math.min((p.stock/p.stock_minimo)*50, 100)}%; height:100%; background:${p.stock > p.stock_minimo ? '#10b981' : '#f59e0b'};`)
+              td(style='font-weight:800; color:#0f172a;') $#{parseFloat(p.precio).toFixed(2)}
+              td
+                span(style=`padding:.3rem .6rem; border-radius:8px; font-size:.7rem; font-weight:800; background:${p.activo ? '#dcfce7' : '#fee2e2'}; color:${p.activo ? '#166534' : '#991b1b'};`) #{p.activo ? 'DISPONIBLE' : 'AGOTADO'}
+              td
+                div(style='display:flex; gap:.75rem;')
+                  a(href=`/productos/${p.id}/editar`, style='color:#64748b; text-decoration:none; font-size:1.1rem;' title='Editar') ✏️
+                  form(method='POST', action=`/productos/${p.id}?_method=DELETE`, onsubmit="return confirm('¿Eliminar producto?')")
+                    button(type='submit', style='background:none; border:none; color:#f43f5e; cursor:pointer; font-size:1.1rem;') 🗑️

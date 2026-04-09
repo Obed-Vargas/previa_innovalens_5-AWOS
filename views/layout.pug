@@ -1,0 +1,109 @@
+doctype html
+html(lang='es')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title #{titulo || 'Innovalens'}
+    link(rel='preconnect', href='https://fonts.googleapis.com')
+    link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+    link(href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap', rel='stylesheet')
+    link(rel='stylesheet', href='/css/styles.css')
+    meta(name='description', content='Innovalens — Sistema de gestión para óptica en Xicotepec de Mejía, Puebla')
+    block head
+
+  body(style='background:#f8fafc; min-height:100vh; font-family:Inter,sans-serif;')
+
+    //- ── NAVBAR ───────────────────────────────────────────────────────────────
+    nav(style='background:#1e3a5f; box-shadow:0 2px 8px rgba(0,0,0,.2); position:sticky; top:0; z-index:50;')
+      .container(style='max-width:1280px; margin:0 auto; padding:0 1.5rem;')
+        div(style='display:flex; align-items:center; justify-content:space-between; height:64px;')
+
+          //- Logo Moderno
+          a(href='/', style='display:flex; align-items:center; gap:1rem; text-decoration:none;')
+            svg(width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.4));")
+              path(d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round")
+              circle(cx="12" cy="12" r="3" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round")
+              path(d="M12 8v1M12 15v1M17 12h1M6 12h1" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round")
+            div
+              span(style='color:white; font-weight:800; font-size:1.25rem; letter-spacing:-.03em;') INNOVA
+                span(style='color:#22d3ee;') LENS
+              span(style='color:#94a3b8; font-size:.65rem; display:block; text-transform:uppercase; letter-spacing:0.1em; font-weight:600;') Vision & Style
+
+          //- Nav Links según rol
+          div(style='display:flex; align-items:center; gap:.25rem;')
+            if usuario
+              if usuario.rol === 'admin'
+                a(href='/admin', class='nav-link') 📊 Dashboard
+                a(href='/expedientes', class='nav-link') 🗂️ Expedientes
+                a(href='/productos', class='nav-link') 📦 Productos
+                a(href='/admin/reportes', class='nav-link') 📈 Reportes
+              if usuario.rol === 'optometrista'
+                a(href='/expedientes', class='nav-link') 🗂️ Expedientes
+              if usuario.rol === 'mostrador'
+                a(href='/productos', class='nav-link') 📦 Productos
+              //- Siempre visible: tienda y carrito
+              a(href='/', class='nav-link') 🛍️ Tienda
+              a(href='/ventas/carrito', class='nav-link') 🛒 Carrito
+
+              div(style='width:1px; height:24px; background:rgba(255,255,255,.15); margin:0 .5rem;')
+              div(style='display:flex; align-items:center; gap:.75rem;')
+                div(style='display:flex; align-items:center; gap:.5rem;')
+                  if usuario.avatar
+                    img(src=usuario.avatar, style='width:32px; height:32px; border-radius:9999px; border:2px solid rgba(255,255,255,.3);')
+                  else
+                    div(style='width:32px; height:32px; border-radius:9999px; background:#0891b2; display:flex; align-items:center; justify-content:center; color:white; font-weight:700; font-size:.8rem;') #{usuario.nombre[0].toUpperCase()}
+                  span(style='color:#e2e8f0; font-size:.85rem;') #{usuario.nombre}
+                  span(class=`badge badge-${usuario.rol}`, style='font-size:.65rem;') #{usuario.rol}
+                a(href='/auth/logout', style='background:rgba(239,68,68,.8); color:white; padding:.35rem .85rem; border-radius:.375rem; text-decoration:none; font-size:.8rem; font-weight:500; transition:background .2s;') Salir
+
+            else
+              a(href='/', class='nav-link') 🛍️ Tienda
+              a(href='/ventas/carrito', class='nav-link') 🛒 Carrito
+              a(href='/auth/login', class='nav-link') Iniciar sesión
+              a(href='/auth/registro', style='background:#0891b2; color:white; padding:.375rem .875rem; border-radius:.375rem; text-decoration:none; font-size:.875rem; font-weight:500;') Registrarse
+
+    //- ── ALERTS ───────────────────────────────────────────────────────────────
+    if exito && exito.length
+      div(style='position:fixed; top:72px; right:1rem; z-index:100; max-width:360px;')
+        div(class='alert alert-success', style='box-shadow:0 4px 12px rgba(0,0,0,.15); animation:slideIn .3s ease;')
+          span ✅
+          span #{exito[0]}
+          button(onclick='this.parentElement.parentElement.parentElement.remove()', style='margin-left:auto; background:none; border:none; cursor:pointer; font-size:1.1rem; color:inherit;') ×
+
+    if error && error.length
+      div(style='position:fixed; top:72px; right:1rem; z-index:100; max-width:360px;')
+        div(class='alert alert-error', style='box-shadow:0 4px 12px rgba(0,0,0,.15); animation:slideIn .3s ease;')
+          span ❌
+          span #{error[0]}
+          button(onclick='this.parentElement.parentElement.parentElement.remove()', style='margin-left:auto; background:none; border:none; cursor:pointer; font-size:1.1rem; color:inherit;') ×
+
+    if info && info.length
+      div(style='position:fixed; top:72px; right:1rem; z-index:100; max-width:360px;')
+        div(class='alert alert-info', style='box-shadow:0 4px 12px rgba(0,0,0,.15);')
+          span ℹ️
+          span #{info[0]}
+
+    //- ── MAIN CONTENT ─────────────────────────────────────────────────────────
+    main
+      block content
+
+    //- ── FOOTER ───────────────────────────────────────────────────────────────
+    footer(style='background:#1e3a5f; color:#94a3b8; padding:2rem 1.5rem; margin-top:4rem; text-align:center;')
+      div(style='max-width:1280px; margin:0 auto;')
+        div(style='display:flex; justify-content:center; align-items:center; gap:.5rem; margin-bottom:.5rem;')
+          span(style='font-size:1.2rem;') 👁️
+          span(style='color:white; font-weight:700;') Innovalens
+        p(style='font-size:.8rem; margin:0;') © 2024 Óptica Innovalens — Xicotepec de Mejía, Puebla
+        p(style='font-size:.75rem; margin-top:.25rem;')
+          a(href='/api/v1/health', style='color:#60a5fa; text-decoration:none;') API Status
+
+    style.
+      @keyframes slideIn {
+        from { opacity:0; transform:translateX(20px); }
+        to   { opacity:1; transform:translateX(0); }
+      }
+      .nav-link { color:#94a3b8; font-size:.875rem; font-weight:500; padding:.375rem .75rem; border-radius:.375rem; transition:all .2s; text-decoration:none; }
+      .nav-link:hover { color:white; background:rgba(255,255,255,.1); }
+
+    script(src='/js/main.js')
+    block scripts

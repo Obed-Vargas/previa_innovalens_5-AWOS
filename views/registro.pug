@@ -1,0 +1,48 @@
+extends layout
+
+block content
+  div(style='min-height: calc(100vh - 64px); display:flex; align-items:center; justify-content:center; padding:2rem 1.5rem; background:radial-gradient(circle at top right, #f1f5f9, #f8fafc);')
+    div(class='animate-fade', style='width:100%; max-width:480px;')
+      
+      div(class='glass-card', style='padding:2.5rem;')
+        div(style='text-align:center; margin-bottom:2rem;')
+          h1(style='font-size:1.75rem; font-weight:800; color:#0f172a; margin-bottom:.5rem;') Crea tu cuenta
+          p(style='color:#64748b; font-size:.925rem;') Únete a Innovalens y gestiona tu visión
+
+        form(method='POST', action='/auth/registro', style='display:flex; flex-direction:column; gap:1.15rem;')
+          div(style='display:grid; grid-template-columns:1fr 1fr; gap:1rem;')
+            div
+              label(class='form-label', style='display:block; margin-bottom:.5rem; font-weight:600; font-size:.85rem; color:#475569;') Nombre
+              input(type='text', name='nombre', class='form-input', placeholder='Ej. Juan', required)
+            div
+              label(class='form-label', style='display:block; margin-bottom:.5rem; font-weight:600; font-size:.85rem; color:#475569;') Apellido
+              input(type='text', name='apellido', class='form-input', placeholder='Ej. Pérez', required)
+          
+          div
+            label(class='form-label', style='display:block; margin-bottom:.5rem; font-weight:600; font-size:.85rem; color:#475569;') Correo Electrónico
+            input(type='email', name='email', class='form-input', placeholder='nombre@ejemplo.com', required)
+          
+          div
+            label(class='form-label', style='display:block; margin-bottom:.5rem; font-weight:600; font-size:.85rem; color:#475569;') Teléfono (opcional)
+            input(type='tel', name='telefono', class='form-input', placeholder='2331234567')
+
+          div(style='display:grid; grid-template-columns:1fr 1fr; gap:1rem;')
+            div
+              label(class='form-label', style='display:block; margin-bottom:.5rem; font-weight:600; font-size:.85rem; color:#475569;') Contraseña
+              input(type='password', name='password', class='form-input', placeholder='Min. 8 carac.', required)
+            div
+              label(class='form-label', style='display:block; margin-bottom:.5rem; font-weight:600; font-size:.85rem; color:#475569;') Confirmar
+              input(type='password', name='confirmar', class='form-input', placeholder='Repite contr.', required)
+
+          div(style='display:flex; align-items:flex-start; gap:.75rem; margin-top:.5rem;')
+            input(type='checkbox', required, style='margin-top:.25rem;')
+            p(style='font-size:.75rem; color:#64748b; line-height:1.5;') Acepto los 
+              a(href='#', style='color:#0ea5e9; font-weight:600; text-decoration:none;') Términos de Servicio
+              |  y la 
+              a(href='#', style='color:#0ea5e9; font-weight:600; text-decoration:none;') Política de Privacidad.
+
+          button(type='submit', class='btn-secondary', style='width:100%; justify-content:center; padding:.875rem; margin-top:.5rem;') 
+            span Crear mi Cuenta
+
+      p(style='text-align:center; margin-top:2rem; color:#64748b; font-size:.9rem;') ¿Ya tienes cuenta? 
+        a(href='/auth/login', style='color:#0ea5e9; font-weight:700; text-decoration:none;') Inicia Sesión

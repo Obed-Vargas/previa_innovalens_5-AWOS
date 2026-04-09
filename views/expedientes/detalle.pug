@@ -1,0 +1,87 @@
+extends ../layout
+
+block content
+  div(style='max-width:960px; margin:0 auto; padding:2rem 1.5rem;')
+    div(style='display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;')
+      div
+        span(style='font-family:monospace; font-size:.8rem; font-weight:600; color:#0891b2; background:#e0f2fe; padding:.2rem .6rem; border-radius:.25rem;') #{expediente.numero_expediente}
+        h1(style='font-size:1.5rem; font-weight:700; color:#1e293b; margin:.25rem 0 0;') #{expediente.paciente_nombre} #{expediente.paciente_apellido}
+      div(style='display:flex; gap:.75rem;')
+        a(href='/expedientes', class='btn-outline') ← Lista
+        a(href=`/expedientes/${expediente.id}/editar`, class='btn-secondary') ✏️ Editar
+
+    div(style='display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;')
+      div(class='card')
+        h2(style='font-size:1rem; font-weight:700; color:#1e3a5f; border-bottom:2px solid #e0f2fe; padding-bottom:.75rem; margin-bottom:1rem;') 👤 Datos Personales
+        - const campos = [['Nombre completo', `${expediente.paciente_nombre} ${expediente.paciente_apellido}`],['Fecha de nacimiento', expediente.fecha_nacimiento ? new Date(expediente.fecha_nacimiento).toLocaleDateString('es-MX') : '—'],['Sexo', expediente.sexo || '—'],['Teléfono', expediente.telefono || '—'],['Correo', expediente.email || '—'],['Dirección', expediente.direccion || '—'],['Ocupación', expediente.ocupacion || '—']]
+        each campo in campos
+          div(style='display:flex; padding:.625rem 0; border-bottom:1px solid #f3f4f6;')
+            span(style='font-size:.8rem; font-weight:600; color:#6b7280; width:160px; flex-shrink:0;') #{campo[0]}
+            span(style='font-size:.875rem; color:#1e293b;') #{campo[1]}
+
+      div(class='card')
+        h2(style='font-size:1rem; font-weight:700; color:#1e3a5f; border-bottom:2px solid #e0f2fe; padding-bottom:.75rem; margin-bottom:1rem;') 🩺 Información Clínica
+        if expediente.motivo_consulta
+          div(style='margin-bottom:1rem;')
+            p(style='font-size:.8rem; font-weight:600; color:#6b7280; margin:0 0 .25rem;') Motivo de consulta
+            p(style='font-size:.875rem; color:#1e293b;') #{expediente.motivo_consulta}
+        if expediente.diagnostico
+          div(style='margin-bottom:1rem;')
+            p(style='font-size:.8rem; font-weight:600; color:#6b7280; margin:0 0 .25rem;') Diagnóstico
+            p(style='font-size:.875rem; color:#1e293b;') #{expediente.diagnostico}
+        if expediente.tipo_lente
+          div(style='margin-bottom:1rem;')
+            p(style='font-size:.8rem; font-weight:600; color:#6b7280; margin:0 0 .25rem;') Tipo de lente
+            p(style='font-size:.875rem; color:#1e293b;') #{expediente.tipo_lente}
+        if expediente.proxima_cita
+          div(style='padding:.75rem; background:#f0fdf4; border-radius:.5rem; border-left:3px solid #16a34a;')
+            p(style='font-size:.8rem; font-weight:600; color:#15803d; margin:0 0 .125rem;') 📅 Próxima cita
+            p(style='font-size:.875rem; color:#166534; font-weight:600; margin:0;') #{new Date(expediente.proxima_cita).toLocaleDateString('es-MX')}
+
+    //- RECETA
+    if expediente.receta_od || expediente.receta_oi
+      div(class='card', style='margin-top:1.5rem;')
+        h2(style='font-size:1rem; font-weight:700; color:#1e3a5f; border-bottom:2px solid #e0f2fe; padding-bottom:.75rem; margin-bottom:1rem;') 👁️ Receta Óptica
+        div(style='overflow-x:auto;')
+          table(class='table')
+            thead
+              tr
+                th
+                th Esfera
+                th Cilindro
+                th Eje
+                th Adición
+                th AV S/C
+                th AV C/C
+            tbody
+              if expediente.receta_od
+                - const od = expediente.receta_od
+                tr
+                  td(style='font-weight:700; color:#1e3a5f;') OD (Der.)
+                  td #{od.esfera || '—'}
+                  td #{od.cilindro || '—'}
+                  td #{od.eje || '—'}
+                  td #{od.adicion || '—'}
+                  td #{od.av_sc || '—'}
+                  td #{od.av_cc || '—'}
+              if expediente.receta_oi
+                - const oi = expediente.receta_oi
+                tr
+                  td(style='font-weight:700; color:#1e3a5f;') OI (Izq.)
+                  td #{oi.esfera || '—'}
+                  td #{oi.cilindro || '—'}
+                  td #{oi.eje || '—'}
+                  td #{oi.adicion || '—'}
+                  td #{oi.av_sc || '—'}
+                  td #{oi.av_cc || '—'}
+
+    if expediente.historial_notas
+      div(class='card', style='margin-top:1.5rem;')
+        h2(style='font-size:1rem; font-weight:700; color:#1e3a5f; margin:0 0 .75rem;') 📝 Historial y Notas
+        p(style='color:#374151; line-height:1.7; white-space:pre-wrap;') #{expediente.historial_notas}
+
+    div(style='display:flex; gap:.75rem; margin-top:1.5rem;')
+      a(href='/expedientes', class='btn-outline') ← Volver a lista
+      a(href=`/expedientes/${expediente.id}/editar`, class='btn-primary') ✏️ Editar Expediente
+      form(method='POST', action=`/expedientes/${expediente.id}?_method=DELETE`, onsubmit="return confirm('¿Estás seguro de eliminar este expediente?')")
+        button(type='submit', class='btn-danger') 🗑️ Eliminar

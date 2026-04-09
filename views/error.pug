@@ -1,0 +1,12 @@
+extends layout
+
+block content
+  div(style='max-width:600px; margin:4rem auto; padding:0 1.5rem; text-align:center;')
+    div(class='card', style='padding:3rem;')
+      div(style='font-size:5rem; margin-bottom:1rem;') #{codigo === 404 ? '🔍' : '⚠️'}
+      h1(style='font-size:3rem; font-weight:800; color:#1e3a5f; margin:0;') #{codigo || 'Error'}
+      h2(style='font-size:1.25rem; font-weight:600; color:#374151; margin:.75rem 0 .5rem;') #{titulo}
+      p(style='color:#6b7280; line-height:1.7; margin-bottom:2rem;') #{mensaje}
+      div(style='display:flex; gap:1rem; justify-content:center;')
+        a(href='/', class='btn-primary') 🏠 Ir al inicio
+        a(href='javascript:history.back()', class='btn-outline') ← Volver
